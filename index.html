@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Receipt Generator</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- html2pdf library for PDF generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+  <!-- Everything inside this div becomes the PDF -->
+  <div id="receipt-content">
+
+    <h1>RECEIPT</h1>
+
+    <!-- Contractor info -->
+    <div class="info-grid">
+      <label>Name:
+        <input type="text" id="contractor-name" placeholder="Your name">
+      </label>
+      <label>Contact:
+        <input type="text" id="contractor-contact" placeholder="Phone / email">
+      </label>
+      <label>Address:
+        <input type="text" id="contractor-address" placeholder="Your address">
+      </label>
+      <label>Receipt No:
+        <input type="text" id="receipt-number" placeholder="e.g. RCPT-001">
+      </label>
+    </div>
+
+    <!-- Item table -->
+    <table id="items-table">
+      <thead>
+        <tr>
+          <th>Item Name</th>
+          <th>Qty</th>
+          <th>Unit Price</th>
+          <th>Subtotal</th>
+          <th class="no-print">Action</th>
+        </tr>
+      </thead>
+      <tbody id="items-body">
+        <!-- Rows added by JavaScript -->
+      </tbody>
+    </table>
+
+    <button id="add-row-btn" class="no-print">+ Add Row</button>
+
+    <!-- Total -->
+    <div class="total-row">
+      <strong>Total: <span id="total-amount">0.00</span></strong>
+    </div>
+
+  </div>
+
+  <!-- Buttons outside the PDF content -->
+  <!-- Buttons outside the PDF content -->
+<div class="action-buttons no-print">
+  <button id="lock-btn">🔒 Lock Receipt</button>
+  <button id="pdf-btn">📄 Generate PDF</button>
+  <button id="share-btn">📤 Share</button>
+  <button id="new-btn" class="no-print">🔄 New Receipt</button>
+</div>
+
+  <script src="app.js"></script>
+</body>
+</html>

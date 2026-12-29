@@ -1,0 +1,125 @@
+/* Basic reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  padding: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+#receipt-content {
+  background: white;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 22px;
+  letter-spacing: 2px;
+}
+
+/* Contractor info grid */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.info-grid label {
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  color: #555;
+}
+
+.info-grid input {
+  margin-top: 4px;
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 6px;
+  text-align: left;
+}
+
+th {
+  background: #f0f0f0;
+  font-size: 13px;
+}
+
+td input {
+  width: 100%;
+  border: none;
+  padding: 4px;
+  font-size: 14px;
+}
+
+td input:focus {
+  outline: 1px solid #4a90d9;
+}
+
+/* Total */
+.total-row {
+  text-align: right;
+  font-size: 18px;
+  margin-top: 10px;
+}
+
+/* Buttons */
+button {
+  cursor: pointer;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+#add-row-btn {
+  background: #4a90d9;
+  color: white;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+#lock-btn { background: #e67e22; color: white; }
+#pdf-btn  { background: #27ae60; color: white; }
+#share-btn { background: #8e44ad; color: white; }
+
+button:disabled {
+  background: #bbb;
+  cursor: not-allowed;
+}
+
+/* Print styles: hide buttons when printing */
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; padding: 0; }
+  #receipt-content { box-shadow: none; }
+}
