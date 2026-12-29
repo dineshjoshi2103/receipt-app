@@ -1,4 +1,5 @@
 {
+  "id": "/receipt-app/",
   "name": "Receipt Generator",
   "short_name": "Receipt",
   "start_url": "./index.html",
