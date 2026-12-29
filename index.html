@@ -4,6 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Receipt Generator</title>
+  
+  <!-- PWA Manifest & Service Worker -->
+  <link rel="manifest" href="./manifest.json">
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js');
+    }
+  </script>
+
   <link rel="stylesheet" href="style.css">
   <!-- html2pdf library for PDF generation -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
@@ -57,13 +66,12 @@
   </div>
 
   <!-- Buttons outside the PDF content -->
-  <!-- Buttons outside the PDF content -->
-<div class="action-buttons no-print">
-  <button id="lock-btn">🔒 Lock Receipt</button>
-  <button id="pdf-btn">📄 Generate PDF</button>
-  <button id="share-btn">📤 Share</button>
-  <button id="new-btn" class="no-print">🔄 New Receipt</button>
-</div>
+  <div class="action-buttons no-print">
+    <button id="lock-btn">🔒 Lock Receipt</button>
+    <button id="pdf-btn">📄 Generate PDF</button>
+    <button id="share-btn">📤 Share</button>
+    <button id="new-btn" class="no-print">🔄 New Receipt</button>
+  </div>
 
   <script src="app.js"></script>
 </body>

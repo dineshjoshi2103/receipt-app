@@ -1,0 +1,8 @@
+{
+  "name": "Receipt Generator",
+  "short_name": "Receipt",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#4a90d9"
+}
