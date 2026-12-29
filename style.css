@@ -8,22 +8,25 @@
 body {
   font-family: Arial, sans-serif;
   background: #f4f4f4;
-  padding: 20px;
+  padding: 12px;
   max-width: 800px;
   margin: 0 auto;
+  width: 100%;
+  overflow-x: hidden; /* Prevent sideways scrolling */
 }
 
 #receipt-content {
   background: white;
-  padding: 25px;
+  padding: 15px;
   border-radius: 8px;
   box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  width: 100%;
 }
 
 h1 {
   text-align: center;
-  margin-bottom: 20px;
-  font-size: 22px;
+  margin-bottom: 15px;
+  font-size: 20px;
   letter-spacing: 2px;
 }
 
@@ -31,8 +34,8 @@ h1 {
 .info-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-bottom: 20px;
+  gap: 8px;
+  margin-bottom: 15px;
 }
 
 .info-grid label {
@@ -40,43 +43,62 @@ h1 {
   flex-direction: column;
   font-size: 13px;
   color: #555;
+  width: 100%;
+  min-width: 0; /* Fixes input overflow in grid */
 }
 
 .info-grid input {
   margin-top: 4px;
-  padding: 6px 8px;
+  padding: 8px;
   border: 1px solid #ccc;
   border-radius: 4px;
   font-size: 14px;
+  width: 100%;
+  max-width: 100%;
 }
 
-/* Table */
+/* Table wrapper for mobile safety */
 table {
   width: 100%;
   border-collapse: collapse;
   margin-bottom: 10px;
+  table-layout: fixed; /* Forces columns to fit screen */
 }
 
 th, td {
   border: 1px solid #ddd;
-  padding: 6px;
+  padding: 4px;
   text-align: left;
+  font-size: 12px;
+  word-wrap: break-word;
 }
 
 th {
   background: #f0f0f0;
-  font-size: 13px;
 }
+
+/* Column widths */
+th:nth-child(1) { width: 30%; } /* Item Name */
+th:nth-child(2) { width: 15%; } /* Qty */
+th:nth-child(3) { width: 22%; } /* Unit Price */
+th:nth-child(4) { width: 20%; } /* Subtotal */
+th:nth-child(5) { width: 13%; } /* Action */
 
 td input {
   width: 100%;
   border: none;
-  padding: 4px;
-  font-size: 14px;
+  padding: 4px 2px;
+  font-size: 13px;
 }
 
 td input:focus {
   outline: 1px solid #4a90d9;
+}
+
+.delete-btn {
+  padding: 4px 6px;
+  font-size: 12px;
+  margin: 0;
 }
 
 /* Total */
@@ -89,11 +111,11 @@ td input:focus {
 /* Buttons */
 button {
   cursor: pointer;
-  padding: 8px 16px;
+  padding: 10px 14px;
   border: none;
   border-radius: 4px;
   font-size: 14px;
-  margin-top: 10px;
+  margin-top: 8px;
 }
 
 #add-row-btn {
@@ -103,21 +125,33 @@ button {
 
 .action-buttons {
   display: flex;
-  gap: 10px;
-  margin-top: 20px;
+  gap: 8px;
+  margin-top: 15px;
   flex-wrap: wrap;
 }
 
 #lock-btn { background: #e67e22; color: white; }
 #pdf-btn  { background: #27ae60; color: white; }
 #share-btn { background: #8e44ad; color: white; }
+#new-btn { background: #7f8c8d; color: white; }
 
 button:disabled {
   background: #bbb;
   cursor: not-allowed;
 }
 
-/* Print styles: hide buttons when printing */
+/* Mobile specific adjustments */
+@media (max-width: 480px) {
+  .info-grid {
+    grid-template-columns: 1fr; /* Stack inputs on small phones */
+  }
+  .action-buttons button {
+    flex: 1 1 45%; /* Make buttons 2 per row */
+    text-align: center;
+  }
+}
+
+/* Print styles */
 @media print {
   .no-print { display: none !important; }
   body { background: white; padding: 0; }
